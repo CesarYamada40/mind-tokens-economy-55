@@ -79,9 +79,9 @@ O teto precisa ser pelo menos o maior input observado (262.812 tokens).
 ## 7. O que este repositório ainda não tem
 
 - tokenizador do DeepSeek no pipeline de medição;
-- spans brutos por bloco no banco do proxy;
 - contadores confiáveis no filtro de saída (linhas zeradas);
-- A/B do plugin de harness.
+- A/B do plugin de harness;
+- log agregado de delegação.
 
-Enquanto esses quatro itens não estiverem fechados, o 45% deve ser lido como
-meta, não como resultado.
+Enquanto esses itens não estiverem fechados, o 45% deve ser lido como
+estimativa conservadora, não como resultado fechado.
