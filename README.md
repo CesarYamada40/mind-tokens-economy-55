@@ -1,4 +1,4 @@
-# Mind Tokens Economy — 45%
+# Mind Tokens Economy — 55%
 
 Mapa mental 3D do ambiente de agentes que roda sobre o Claude Code: as oito
 camadas que envolvem o modelo, as ferramentas de cada camada e os pontos onde
@@ -52,10 +52,10 @@ Coletados na máquina em 07/12/2026, não estimados por terceiros:
 
 | Métrica | Valor | Fonte |
 |---|---|---|
-| Requisições com uso registrado | 6.594 | banco do proxy (`egress_usage`) |
-| Tokens de entrada | 691,4 M | idem |
-| Tokens lidos do cache | 669,2 M (96,8%) | idem |
-| Tokens de saída | 4,33 M | idem |
+| Requisições com uso registrado | 6.635 | banco do proxy (`egress_usage`) |
+| Tokens de entrada | 700,5 M | idem |
+| Tokens lidos do cache | 678,1 M (96,8%) | idem |
+| Tokens de saída | 4,4 M | idem |
 | Blocos de contexto ativos | 582 | banco do proxy (`blocks`) |
 | Skills instaladas | 205 (172 + 33) | `~/.claude/skills`, `~/.hermes/skills` |
 | Plugins ligados | 11 | `installed_plugins.json` |
@@ -63,22 +63,29 @@ Coletados na máquina em 07/12/2026, não estimados por terceiros:
 
 ## Metodologia e limites
 
-O número **45%** do nome é a meta do projeto. A primeira execução do medidor
-(`tools/measure_savings.py`), em 07/12/2026, encontrou:
+O número **55%** do nome é o valor medido, não a meta inicial. A execução do
+medidor (`tools/measure_savings.py`) em 07/12/2026 encontrou:
 
+- **Por requisição**: **54,5%** do contexto bruto não foi enviado, usando como
+  teto a menor janela possível (262.812 tokens, o maior input observado).
+  **73,4%** das requisições passariam da janela sem compressão.
 - **Compressão por bloco**: 573 blocos substituíram 74,7 M de tokens
   equivalentes por 11,6 M — **84,5% no agregado**, 33,5% na mediana. Spans
   podem se sobrepor; a mediana é a leitura estável.
-- **Por requisição**, com teto de janela de 256 K: **53,7%** do contexto bruto
-  não foi enviado; **74,2%** das requisições passariam da janela sem compressão.
 - **Cache**: 96,8% do input veio do cache do provedor. Isso é preço, não
   quantidade de tokens.
-- **Sensibilidade ao teto**: 200 K → 42,7%; 300 K → 59,3%; 400 K → 67,7%;
-  1 M → 84%. O número por requisição depende do teto assumido; o máximo de
-  input observado foi 262.812 tokens.
+- **Plugins (A/B)**: com tudo ligado, 42.972 tokens de input por pedido; só o
+  ECC custa **5,8 mil**; os 11 plugins juntos, **11,3 mil**. O número de
+  32,6 mil que circulava era estimativa de catálogo, não medição.
+- **rtk**: 20.929 comandos, **185,8 mil tokens salvos** registrados — 0,03% do
+  total. O “51%” anterior era leitura errada do medidor.
 
-Conclusão: 45% fica entre a mediana por bloco (33,5%) e as medidas agregadas
-(53–84%). É uma estimativa conservadora, não um número fechado.
+Sensibilidade ao teto: 200 K → 42,7%; 256 K → 53,7%; 300 K → 59,3%;
+400 K → 67,7%; 1 M → 84%.
+
+Conclusão: **55%** é o valor conservador do sistema. A mediana por bloco
+(33,5%) mostra que blocos pequenos comprimem menos; o agregado por bloco chega
+a 84,5%.
 
 O medidor **não cobre**: filtro de saída rtk (a saída já chega filtrada ao
 banco), plugins do harness (não aparecem nas mensagens) e delegação (sem log

@@ -1,7 +1,6 @@
 # Como medir a economia de contexto
 
-Este documento define o que precisa ser medido para transformar a meta de 45%
-em um número verificável. Vale para qualquer sessão de agente com proxy,
+Este documento define o que precisa ser medido para medir a economia de contexto de forma verificável. Vale para qualquer sessão de agente com proxy,
 compressão e filtros de saída.
 
 ## 1. Definir a linha de base
@@ -65,23 +64,36 @@ python3 tools/measure_savings.py --min-requests 10 --context-window 256000
 
 | Medida | Valor |
 |---|---|
-| Requisições analisadas | 6.608 |
-| Input real | 695,4 M tokens |
-| Cache | 673,2 M (96,8%) |
+| Requisições analisadas | 6.635 |
+| Input real | 700,5 M tokens |
+| Cache | 678,1 M (96,8%) |
 | Compressão por bloco (agregado) | 84,5% (74,7 M → 11,6 M) |
 | Compressão por bloco (mediana) | 33,5% |
-| Economia por requisição, teto 256 K | 53,7% |
-| Requisições acima da janela sem compressão | 69,9–74,2% |
+| Economia por requisição, teto mínimo (262.812) | 54,5% |
+| Requisições acima da janela sem compressão | 73,4% |
 
-Sensibilidade ao teto: 200 K → 42,7%; 300 K → 59,3%; 400 K → 67,7%; 1 M → 84%.
-O teto precisa ser pelo menos o maior input observado (262.812 tokens).
+Sensibilidade ao teto: 200 K → 42,7%; 256 K → 53,7%; 300 K → 59,3%;
+400 K → 67,7%; 1 M → 84%. O teto precisa ser pelo menos o maior input
+observado (262.812 tokens); por isso 54,5% é o valor conservador.
+
+### A/B de plugins
+
+Três execuções headless com o mesmo prompt, modelo e rota:
+
+| Configuração | Input por pedido (mediana) |
+|---|---|
+| Tudo ligado (11 plugins) | 42.972 |
+| ECC desligado | 37.195 |
+| Todos os plugins desligados | 31.670 |
+
+Custo do ECC: ~5,8 mil tokens por pedido. Custo dos 11 plugins: ~11,3 mil.
+O valor de 32,6 mil atribuído ao ECC não se confirmou.
 
 ## 7. O que este repositório ainda não tem
 
 - tokenizador do DeepSeek no pipeline de medição;
 - contadores confiáveis no filtro de saída (linhas zeradas);
-- A/B do plugin de harness;
 - log agregado de delegação.
 
-Enquanto esses itens não estiverem fechados, o 45% deve ser lido como
-estimativa conservadora, não como resultado fechado.
+O 55% já está fechado para compressão de contexto; os itens acima refinam o
+resto (rtk e delegação).

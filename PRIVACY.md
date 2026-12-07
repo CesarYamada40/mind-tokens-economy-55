@@ -30,7 +30,7 @@ e user agents em logs de segurança, como controlador independente. Consulte a
 Como a página não trata dados pessoais, não há base de dados para acesso,
 correção ou eliminação. Para dúvidas ou solicitações relacionadas ao
 repositório, abra uma issue em
-<https://github.com/CesarYamada40/mind-tokens-economy-45/issues>.
+<https://github.com/CesarYamada40/mind-tokens-economy-55/issues>.
 
 ## Alterações
 

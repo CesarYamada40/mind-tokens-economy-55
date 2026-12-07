@@ -2,6 +2,15 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [2.0.0] — 2026-12-07
+
+### Alterado
+
+- Projeto renomeado para **55%** após a primeira medição com o script.
+- Números do mapa corrigidos: rtk (185,8 mil tokens salvos, não 51%) e ECC
+  (5,8 mil tokens por pedido em A/B, não 32,6 mil).
+- README e metodologia com resultados medidos e sensibilidade ao teto.
+
 ## [1.0.0] — 2026-12-07
 
 ### Adicionado
