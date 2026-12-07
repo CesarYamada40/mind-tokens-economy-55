@@ -55,7 +55,28 @@ Separe sempre:
 - **economia de preço** (cache, modelo barato),
 - **alcance da franquia** (sessões por pacote).
 
-## 6. O que este repositório ainda não tem
+## 6. Resultados da primeira execução (07/12/2026)
+
+Comando:
+
+```bash
+python3 tools/measure_savings.py --min-requests 10 --context-window 256000
+```
+
+| Medida | Valor |
+|---|---|
+| Requisições analisadas | 6.608 |
+| Input real | 695,4 M tokens |
+| Cache | 673,2 M (96,8%) |
+| Compressão por bloco (agregado) | 84,5% (74,7 M → 11,6 M) |
+| Compressão por bloco (mediana) | 33,5% |
+| Economia por requisição, teto 256 K | 53,7% |
+| Requisições acima da janela sem compressão | 69,9–74,2% |
+
+Sensibilidade ao teto: 200 K → 42,7%; 300 K → 59,3%; 400 K → 67,7%; 1 M → 84%.
+O teto precisa ser pelo menos o maior input observado (262.812 tokens).
+
+## 7. O que este repositório ainda não tem
 
 - tokenizador do DeepSeek no pipeline de medição;
 - spans brutos por bloco no banco do proxy;

@@ -63,33 +63,40 @@ Coletados na máquina em 07/12/2026, não estimados por terceiros:
 
 ## Metodologia e limites
 
-O número **45%** do nome é a meta de economia de contexto do projeto, não uma
-medição fechada. O que está comprovado hoje:
+O número **45%** do nome é a meta do projeto. A primeira execução do medidor
+(`tools/measure_savings.py`), em 07/12/2026, encontrou:
 
-- **Cache**: 96,8% dos tokens de entrada vieram do cache do provedor. Isso
-  reduz o preço por token, mas não reduz a quantidade de tokens — sob franquia,
-  vira alcance extra, não desconto na fatura.
-- **Compressão de histórico**: 582 blocos ativos. A taxa de redução não é
-  derivada de forma independente porque o banco guarda o contexto reconstruído,
-  não apenas o resumo; medir exige comparar o histórico bruto com o enviado.
-- **Filtro de saída (rtk)**: 20.779 comandos registrados, mas o medidor grava
-  zero na maioria das linhas; o total de 185.789 tokens salvos é um piso, não
-  uma medição.
-- **Plugin de harness evitado**: a economia de ~32,6 mil tokens por pedido é
-  uma estimativa de configuração, não um A/B.
+- **Compressão por bloco**: 573 blocos substituíram 74,7 M de tokens
+  equivalentes por 11,6 M — **84,5% no agregado**, 33,5% na mediana. Spans
+  podem se sobrepor; a mediana é a leitura estável.
+- **Por requisição**, com teto de janela de 256 K: **53,7%** do contexto bruto
+  não foi enviado; **74,2%** das requisições passariam da janela sem compressão.
+- **Cache**: 96,8% do input veio do cache do provedor. Isso é preço, não
+  quantidade de tokens.
+- **Sensibilidade ao teto**: 200 K → 42,7%; 300 K → 59,3%; 400 K → 67,7%;
+  1 M → 84%. O número por requisição depende do teto assumido; o máximo de
+  input observado foi 262.812 tokens.
 
-Para fechar um número defensável são necessários: tokenizador alinhado ao
-modelo, definição explícita de linha de base (histórico bruto que seria
-enviado), registro por requisição de antes/depois e uma tabela de preço ou de
-unidades da franquia. O roteiro completo está em [docs/metodologia.md](docs/metodologia.md).
+Conclusão: 45% fica entre a mediana por bloco (33,5%) e as medidas agregadas
+(53–84%). É uma estimativa conservadora, não um número fechado.
+
+O medidor **não cobre**: filtro de saída rtk (a saída já chega filtrada ao
+banco), plugins do harness (não aparecem nas mensagens) e delegação (sem log
+agregado). Para esses canais, o roteiro está em
+[docs/metodologia.md](docs/metodologia.md).
+
+```bash
+python3 tools/measure_savings.py --min-requests 10 --context-window 256000
+```
 
 ## Estrutura
 
 ```
 .
-├── index.html              # página única, offline
-├── assets/preview.png      # captura usada no README
-├── docs/metodologia.md     # como medir a economia de verdade
+├── index.html                  # página única, offline
+├── assets/preview.png          # captura usada no README
+├── docs/metodologia.md         # como medir a economia de verdade
+├── tools/measure_savings.py    # medidor de economia de contexto
 ├── README.md
 ├── LICENSE                 # MIT
 ├── PRIVACY.md              # LGPD
