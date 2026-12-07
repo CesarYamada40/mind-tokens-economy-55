@@ -1,0 +1,16 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Node (se houver tooling futuro)
+node_modules/
+npm-debug.log*
+
+# Temporários
+*.tmp
+*.bak
