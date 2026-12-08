@@ -343,14 +343,13 @@
 <div class="page">
   <header>
     <p class="eyebrow">Planta do ambiente · 07 dez 2026</p>
-    <h1>Mapa 3D do Claude Code</h1>
-    <p class="sub">O ambiente inteiro numa planta giratória: quem chama o quê, em que ordem, e onde cada token é gasto ou poupado. Arraste para girar, clique num nó para ler o papel dele.</p>
+    <h1>Mapa 3D da economia de tokens</h1>
+    <p class="sub">A estrutura que faz o Claude Code caber mais conversa por menos token: proxy, memória, skills e delegação. Arraste para girar, clique num nó para ler o papel dele.</p>
     <div class="chips">
       <span class="chip">Claude Code <b>2.1.337</b></span>
       <span class="chip">modelo <b>deepseek-v4.1-flash</b></span>
-      <span class="chip"><b>205</b> skills</span>
-      <span class="chip"><b>5</b> MCP</span>
-      <span class="chip"><b>11</b> plugins</span>
+      <span class="chip"><b>6</b> skills</span>
+      <span class="chip"><b>1</b> MCP</span>
       <span class="chip">cache <b>95%</b></span>
       <span class="chip">economia <b>55%</b></span>
     </div>
@@ -372,7 +371,7 @@
 
     <aside class="panel" id="info" aria-live="polite">
       <p class="kicker">o mapa</p>
-      <h2>Claude Code e as sete camadas</h2>
+      <h2>Claude Code e as oito camadas</h2>
       <p class="desc">O núcleo é o harness. Cada ramo é uma camada que o cerca, da entrada do pedido à entrega da resposta. Clique num ramo para ver as ferramentas e os números.</p>
       <div class="legend" id="legend"></div>
     </aside>
@@ -408,14 +407,14 @@
     <button class="step" type="button" data-branch="ferramentas" style="--c: var(--b3)">
       <span class="n">05 · FERRAMENTAS</span>
       <h3>O Claude age</h3>
-      <p>Lê, escreve, roda comandos. O rtk corta a saída antes que ela entre na conversa; os MCPs trazem o mundo externo.</p>
-      <div class="tags"><span class="tag">Bash</span><span class="tag">Read/Write/Edit</span><span class="tag">Grep/Glob</span><span class="tag">rtk 1.2.1</span><span class="tag">MCP ×5</span></div>
+      <p>Lê, escreve, roda comandos. O rtk corta a saída antes que ela entre na conversa; o MCP bili devolve o contexto comprimido.</p>
+      <div class="tags"><span class="tag">Bash</span><span class="tag">Read/Write/Edit</span><span class="tag">Grep/Glob</span><span class="tag">rtk 1.2.1</span><span class="tag">MCP bili</span></div>
     </button>
     <button class="step" type="button" data-branch="memoria" style="--c: var(--b5)">
       <span class="n">06 · MEMÓRIA</span>
       <h3>O que sobrevive à sessão</h3>
-      <p>Instruções fixas, cache quente, wiki e vault em markdown, mais o histórico do claude-mem.</p>
-      <div class="tags"><span class="tag">hot.md</span><span class="tag">wiki 50</span><span class="tag">vault</span><span class="tag">AGENTS.md</span><span class="tag">claude-mem</span></div>
+      <p>Instruções fixas, cache quente, wiki e vault do método Karpathy, mais o histórico do claude-mem.</p>
+      <div class="tags"><span class="tag">hot.md</span><span class="tag">wiki 50</span><span class="tag">vault</span><span class="tag">AGENTS.md</span><span class="tag">Karpathy</span></div>
     </button>
     <button class="step" type="button" data-branch="saida" style="--c: var(--b8)">
       <span class="n">07 · SAÍDA</span>
@@ -432,57 +431,51 @@
   </div>
 
   <details class="inv">
-    <summary>Inventário completo: plugins, MCP, skills e runtimes</summary>
+    <summary>Inventário do projeto: skills, MCP, hooks e runtimes</summary>
     <div class="inv-body">
       <div class="inv-grid">
         <section>
-          <h3>Plugins ligados (11)</h3>
+          <h3>Skills usadas (6)</h3>
           <dl>
-            <dt>ecc 2.2.3</dt><dd>72 agentes e 328 skills; medido em A/B: 5,8 mil tokens por pedido.</dd>
-            <dt>claude-mem 17.2.4</dt><dd>Memória entre sessões; a próxima começa onde a anterior parou.</dd>
-            <dt>ponytail 5.3.3</dt><dd>Modo sênior preguiçoso: YAGNI, stdlib primeiro, uma linha em vez de cinquenta.</dd>
-            <dt>impeccable 4.12.0</dt><dd>Fluência de design para frontend, com comandos de revisão e auditoria.</dd>
-            <dt>obscura-plugin 0.2.3</dt><dd>Navegador headless para buscar, raspar e extrair markdown.</dd>
-            <dt>hyperframes 0.9.91</dt><dd>HTML vira vídeo: composições, legendas, voz e animação.</dd>
-            <dt>runpod 2.4.2</dt><dd>Pods, serverless e volumes de GPU na nuvem.</dd>
-            <dt>instagram-agent 1.0.0</dt><dd>Treze skills para operar uma conta do Instagram.</dd>
-            <dt>caveman-mode 1.3.2</dt><dd>Respostas curtas, sem enrolação e sem repetir pergunta.</dd>
-            <dt>mcptoon 0.8.41</dt><dd>Comprime o catálogo de MCP: 71.929 para 581 tokens.</dd>
-            <dt>typesafe 0.5.7</dt><dd>Instalado, desligado. Skills da API System One.</dd>
+            <dt>token-economy</dt><dd>Mede bytes de entrada e saída por operação e registra onde o orçamento foi gasto.</dd>
+            <dt>karpathy-guidelines</dt><dd>Mudança cirúrgica, sem overengineering; assume e verifica antes de escrever.</dd>
+            <dt>llm-wiki</dt><dd>Constrói e consulta a wiki em markdown do método Karpathy.</dd>
+            <dt>wiki-query</dt><dd>Lê só o frontmatter e devolve as páginas mais prováveis, em vez de abrir 50.</dd>
+            <dt>wiki-lint</dt><dd>Audita links quebrados, órfãs, frontmatter e desvio de fonte.</dd>
+            <dt>using-superpowers</dt><dd>Obriga consultar a skill certa antes de responder.</dd>
           </dl>
         </section>
         <section>
-          <h3>MCP (5)</h3>
+          <h3>MCP (1) e hooks (3)</h3>
           <dl>
-            <dt>bili</dt><dd>Local, em <code>127.0.0.1:18•••</code>: contexto e referências.</dd>
-            <dt>windsor</dt><dd><code>mcp.windsor.ai</code> · dados de marketing e anúncios.</dd>
-            <dt>higgsfield</dt><dd><code>mcp.higgsfield.ai</code> · geração de vídeo.</dd>
-            <dt>imagine</dt><dd><code>mcp.imagine.art</code> · geração de imagem.</dd>
-            <dt>zsky</dt><dd><code>zsky.ai</code> · ferramenta remota.</dd>
-          </dl>
-        </section>
-        <section>
-          <h3>Skills e hooks</h3>
-          <dl>
-            <dt>172 skills</dt><dd>Em <code>~/.claude/skills</code>, herdadas do ECC e próprias.</dd>
-            <dt>33 skills</dt><dd>Em <code>~/.hermes/skills</code>: using-superpowers, token-economy, wiki-query, wiki-lint, devops, media e outras.</dd>
-            <dt>3 hooks</dt><dd><code>SessionStart</code> sobe o bili; <code>SubagentStart</code> faz o mesmo para subagentes; <code>PreToolUse</code> chama <code>rtk hook claude</code>.</dd>
+            <dt>bili</dt><dd>Local, em <code>127.0.0.1:18•••</code>: comprime o histórico e mantém as referências.</dd>
+            <dt>SessionStart</dt><dd>Sobe o bili antes do primeiro pedido.</dd>
+            <dt>SubagentStart</dt><dd>Faz o mesmo para subagentes.</dd>
+            <dt>PreToolUse</dt><dd>Chama <code>rtk hook claude</code> e condensa a saída.</dd>
           </dl>
         </section>
         <section>
           <h3>Runtimes e serviços</h3>
           <dl>
-            <dt>CLIs</dt><dd><code>claude</code>, <code>ccgo</code>, <code>opencode</code>, <code>rtk</code>, <code>claude-mem</code>.</dd>
+            <dt>CLIs</dt><dd><code>claude</code>, <code>ccgo</code>, <code>opencode</code>, <code>rtk</code>.</dd>
             <dt>Bases</dt><dd>Python 3, Node, npm, git, sqlite3.</dd>
-            <dt>Mídia e rede</dt><dd>ffmpeg, curl, jq, tmux, nginx :80, cloudflared.</dd>
+            <dt>Serviços</dt><dd>nginx :80, tmux, cloudflared.</dd>
             <dt>Modelo</dt><dd><code>deepseek-v4.1-flash</code> via <code>ANTHROPIC_BASE_URL</code> fixado.</dd>
+          </dl>
+        </section>
+        <section>
+          <h3>Fora do escopo</h3>
+          <dl>
+            <dt>Mídia</dt><dd>Vídeo, imagem, GPU e redes sociais não fazem parte da economia de tokens; cada usuário traz as ferramentas do seu projeto.</dd>
+            <dt>Projetos pessoais</dt><dd>O mapa documenta a estrutura, não os bots ou canais que rodam sobre ela.</dd>
+            <dt>Custo de plugin</dt><dd>No A/B, 11 plugins custaram 11,3 mil tokens por pedido. O projeto não depende de nenhum.</dd>
           </dl>
         </section>
       </div>
     </div>
   </details>
 
-  <p class="note">Contagens lidas da máquina em 07/12/2026: 172 skills em <code>~/.claude/skills</code>, 33 em <code>~/.hermes/skills</code>, 50 páginas no wiki, 11 plugins ligados (typesafe instalado e desligado), 5 servidores MCP, 3 hooks. Números do bili vêm do banco do proxy, não de relatório do provedor. <b>Economia medida em 07/12/2026: 55% do contexto bruto não foi enviado</b>, com teto conservador de 262.812 tokens.</p>
+  <p class="note">Contagens do projeto em 07/12/2026: 6 skills usadas em <code>~/.hermes/skills</code>, 50 páginas no wiki, 1 MCP (bili), 3 hooks; plugins de mídia ficam fora do escopo. Números do bili vêm do banco do proxy, não de relatório do provedor. <b>Economia medida em 07/12/2026: 55% do contexto bruto não foi enviado</b>, com teto conservador de 262.812 tokens.</p>
 </div>
 
 <script>
@@ -519,41 +512,43 @@
     {
       id: "ferramentas", label: "FERRAMENTAS", color: "--b3",
       title: "execução",
-      desc: "O que o Claude usa para agir: ferramentas nativas, o filtro rtk e cinco servidores MCP. Cada comando passa pelo hook PreToolUse antes de rodar.",
+      desc: "O que o Claude usa para agir: ferramentas nativas, o filtro rtk e um único MCP, o bili. Cada comando passa pelo hook PreToolUse antes de rodar.",
       items: [
         "Read, Write, Edit, Bash, Grep, Glob",
-        "rtk 1.2.1: 20.929 comandos, 185,8 mil tokens salvos (medido)",
-        "MCP: bili, windsor, higgsfield, zsky, imagine",
-        "plugins: obscura, hyperframes, runpod",
-        "saída de terminal condensada antes do contexto"
+        "rtk 1.2.1: 20.929 comandos, 185,8 mil tokens salvos (0,03%)",
+        "MCP bili: contexto, não mídia",
+        "saída de terminal condensada antes do contexto",
+        "sem plugin de vídeo, imagem ou GPU"
       ],
-      leaves: ["Bash · Read · Write", "rtk 1.2.1", "MCP ×5", "plugins ×11"]
+      leaves: ["Bash · Read · Write", "rtk 1.2.1", "MCP bili", "saída curta"]
     },
     {
       id: "skills", label: "SKILLS", color: "--b4",
       title: "instruções sob demanda",
-      desc: "Skills são manuais carregados só quando a tarefa pede. O ECC oferece 328; o ambiente tem 205 entre Claude e Hermes, com uma curadoria no topo.",
+      desc: "Skills são manuais carregados sob demanda. O projeto usa seis, todas em ~/.hermes/skills; as outras instaladas ficam fora do escopo.",
       items: [
-        "172 skills em ~/.claude/skills",
-        "33 skills em ~/.hermes/skills",
-        "curadas: using-superpowers, token-economy, wiki-query, wiki-lint",
-        "ECC 2.2.3: 72 agentes e 328 skills",
-        "11 plugins custam 11,3 mil tokens por pedido; o ECC sozinho, 5,8 mil (A/B)"
+        "token-economy: mede bytes por operação",
+        "karpathy-guidelines: mudança cirúrgica",
+        "llm-wiki: constrói e consulta a wiki",
+        "wiki-query: frontmatter, top-N",
+        "wiki-lint: audita links e fontes",
+        "using-superpowers: skill antes da resposta"
       ],
-      leaves: ["172 no Claude", "33 no Hermes", "curadoria", "ECC 2.2.3"]
+      leaves: ["token-economy", "llm-wiki", "wiki-query", "wiki-lint", "karpathy-guidelines", "using-superpowers"]
     },
     {
       id: "memoria", label: "MEMÓRIA", color: "--b5",
-      title: "o que sobrevive",
-      desc: "Instruções fixas em toda sessão, cache quente curto, wiki e vault em markdown com git, e o histórico do claude-mem. É o que evita redescobrir o mesmo fato.",
+      title: "método Karpathy",
+      desc: "O segundo cérebro em markdown: hot cache curto, wiki com schema e log, vault de decisões e o AGENTS.md do repo como fonte canônica.",
       items: [
-        "CLAUDE.md + RTK.md em toda sessão",
-        "hot.md com teto de 500 palavras",
-        "wiki: 50 páginas em ~/.hermes/wiki",
-        "vault Obsidian local",
-        "claude-mem 17.2.4 + SQLite de sessões"
+        "método Karpathy: wiki + hot cache + log",
+        "hot.md ≤500 palavras, lido no início",
+        "wiki ~/.hermes/wiki: index, log, SCHEMA",
+        "vault: decisões e o porquê",
+        "AGENTS.md vence quando diverge",
+        "claude-mem guarda o histórico bruto"
       ],
-      leaves: ["CLAUDE.md", "hot.md ≤500", "wiki 50", "vault", "claude-mem"]
+      leaves: ["método Karpathy", "hot.md ≤500", "wiki", "vault", "AGENTS.md"]
     },
     {
       id: "delegacao", label: "DELEGAÇÃO", color: "--b6",
@@ -576,7 +571,7 @@
         "nginx :80 → /var/www/html",
         "cloudflared: 5 túneis",
         "tmux para sessões longas",
-        "git, sqlite3, ffmpeg, jq",
+        "git, sqlite3, jq",
         "python3, node, npm"
       ],
       leaves: ["nginx :80", "cloudflared", "tmux", "git · sqlite"]
@@ -590,7 +585,7 @@
         "arquivos e commits no repositório",
         "páginas servidas pelo nginx",
         "statusline mostra o custo da sessão",
-        "backup e rollback documentados no AGENTS.md"
+        "decisões registradas no vault e no AGENTS.md"
       ],
       leaves: ["resposta pt-BR", "arquivos", "commits", "publicação"]
     }
@@ -605,7 +600,7 @@
       "Read, Write, Edit, Bash, Grep, Glob",
       "hooks: SessionStart, SubagentStart, PreToolUse",
       "statusline: ccusage",
-      "skills e plugins carregados sob demanda"
+      "skills carregadas sob demanda"
     ]
   };
 

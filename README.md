@@ -1,7 +1,7 @@
 # Mind Tokens Economy — 55%
 
-Mapa mental 3D do ambiente de agentes que roda sobre o Claude Code: as oito
-camadas que envolvem o modelo, as ferramentas de cada camada e os pontos onde
+Mapa mental 3D da estrutura de economia de tokens que roda sobre o Claude
+Code: as oito camadas que envolvem o modelo, as skills usadas e os pontos onde
 tokens de contexto são poupados.
 
 ![Prévia do mapa](assets/preview.png)
@@ -36,15 +36,16 @@ Não há build, dependências ou instalação.
 |---|---|
 | Entrada | proxy de contexto local, referências `mNNNNN`, compressão, cache |
 | Modelo | `deepseek-v4.1-flash` via gateway, franquia do provedor |
-| Ferramentas | Bash, Read/Write/Edit, Grep/Glob, filtro de saída rtk, MCPs |
-| Skills | 172 skills do Claude + 33 do Hermes, carregadas sob demanda |
-| Memória | CLAUDE.md, cache quente, wiki em markdown, vault, claude-mem |
+| Ferramentas | Bash, Read/Write/Edit, Grep/Glob, filtro rtk, MCP bili |
+| Skills | seis skills usadas, carregadas sob demanda |
+| Memória | método Karpathy: hot cache, wiki, vault e AGENTS.md |
 | Delegação | OpenCode para tarefas mecânicas, subagentes isolados |
 | Infra | nginx, túneis, tmux, git, sqlite, runtimes |
 | Saída | resposta em pt-BR, arquivos, commits, publicação |
 
-O rodapé da página traz o inventário completo: 11 plugins com versão, 5
-servidores MCP, 3 hooks e os runtimes.
+O rodapé da página traz o inventário do projeto: as seis skills, o MCP bili,
+os três hooks e os runtimes. Plugins de mídia e projetos pessoais ficam fora
+do escopo.
 
 ## Números medidos
 
@@ -57,9 +58,27 @@ Coletados na máquina em 07/12/2026, não estimados por terceiros:
 | Tokens lidos do cache | 678,1 M (96,8%) | idem |
 | Tokens de saída | 4,4 M | idem |
 | Blocos de contexto ativos | 582 | banco do proxy (`blocks`) |
-| Skills instaladas | 205 (172 + 33) | `~/.claude/skills`, `~/.hermes/skills` |
-| Plugins ligados | 11 | `installed_plugins.json` |
-| Servidores MCP | 5 | configuração do Claude Code |
+| Skills usadas | 6 | `~/.hermes/skills` |
+| Servidores MCP | 1 (bili) | configuração do Claude Code |
+| Plugins necessários | 0 | o projeto não depende de plugin |
+
+## Skills usadas
+
+O projeto usa seis skills, todas em `~/.hermes/skills`:
+
+| Skill | Papel |
+|---|---|
+| `token-economy` | mede bytes de entrada e saída por operação |
+| `karpathy-guidelines` | mudança cirúrgica, sem overengineering |
+| `llm-wiki` | constrói e consulta a wiki do método Karpathy |
+| `wiki-query` | lê só o frontmatter e devolve as páginas mais prováveis |
+| `wiki-lint` | audita links, órfãs, frontmatter e desvio de fonte |
+| `using-superpowers` | exige a skill certa antes da resposta |
+
+O **método Karpathy** é a camada de memória: o `CLAUDE.md` carrega um hot cache
+de no máximo 500 palavras, a wiki (`index.md`, `log.md`, `SCHEMA.md`) guarda o
+conhecimento reutilizável e o vault guarda decisões. O `AGENTS.md` de cada repo
+é canônico e vence quando diverge.
 
 ## Metodologia e limites
 
